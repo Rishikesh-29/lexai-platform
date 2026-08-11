@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LexAI - AI Legal Document Intelligence Platform. Simplify legal compliance, extract clauses, verify deepfake evidence, and translate legal drafts using advanced AI.">
+  <title>LexAI – AI Legal Document Intelligence Platform</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- External JS Libraries (CDNs) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  
+  <!-- Custom Application Scripts -->
+  <script src="demo-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <!-- ========================================================================= -->
+  <!-- FULL SCREEN VIEWS CONTAINER (Landing, Auth) -->
+  <!-- ========================================================================= -->
+  <div id="full-screen-container">
+    
+    <!-- LANDING PAGE VIEW -->
+    <div id="view-landing" class="page-view" style="display: block;">
+      <!-- Landing Header -->
+      <header class="landing-navbar">
+        <div class="landing-logo">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 22 3-3 3 3"/><path d="m14 22 3-3 3 3"/><path d="M5 4h14a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/><path d="M6 7v9a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7"/></svg>
+          <span>Lex<span class="text-gradient">AI</span></span>
+        </div>
+        <nav class="landing-nav-links">
+          <a href="#landing" class="nav-link">Home</a>
+          <a href="#auth/login" class="nav-link">Features</a>
+          <a href="#auth/login" class="nav-link">Pricing</a>
+          <a href="#auth/login" class="btn btn-primary" style="padding: 8px 18px;">Get Started</a>
+        </nav>
+      </header>
+
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="glow-orb"></div>
+        <div class="hero-badge">
+          <span>✨ Powered by Legal LLMs</span>
+        </div>
+        <h1 class="hero-title">Simplifying Legal Documents with <span class="text-gradient">Artificial Intelligence</span></h1>
+        <p class="hero-tagline">LexAI parses complex legal agreements, extracts liabilities, flags compliance risks, translates files into 12 Indian languages, and detects forged evidence in seconds.</p>
+        <div class="hero-cta">
+          <a href="#auth/login" class="btn btn-primary">Launch Application</a>
+          <a href="#auth/register" class="btn btn-outline">Create Free Account</a>
+        </div>
+
+        <!-- Statistics Grid -->
+        <div class="stats-grid">
+          <div class="glass-card stat-card">
+            <h3 class="text-gradient">99.8%</h3>
+            <p>Extraction Accuracy</p>
+          </div>
+          <div class="glass-card stat-card">
+            <h3 class="text-gradient">&lt; 10s</h3>
+            <p>Processing Speed</p>
+          </div>
+          <div class="glass-card stat-card">
+            <h3 class="text-gradient">12+</h3>
+            <p>Indian Languages</p>
+          </div>
+          <div class="glass-card stat-card">
+            <h3 class="text-gradient">10k+</h3>
+            <p>Documents Analyzed</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section style="max-width: 1100px; margin: 0 auto 80px; padding: 0 20px;">
+        <div class="section-header">
+          <h2>Enterprise Document Intelligence</h2>
+          <p>Everything modern legal departments, corporate desks, and advocates need to secure drafts.</p>
+        </div>
+        <div class="features-grid">
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrapper">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Clause Risk Scoring</h3>
+            <p>Our neural networks score contract provisions to identify liabilities, lock-in issues, and broad indemnification caps.</p>
+          </div>
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrapper">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6 6-6"/></svg>
+            </div>
+            <h3>Vernacular Translations</h3>
+            <p>Instantly convert lease deeds and vendor NDAs into Hindi, Tamil, Kannada, Marathi, Gujarati, and other languages.</p>
+          </div>
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrapper">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>AI Deepfake Verification</h3>
+            <p>Identify manipulated government seals, forged signatures, and AI-generated paper structures in legal evidence files.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials Section -->
+      <section style="max-width: 1100px; margin: 0 auto 100px; padding: 0 20px;">
+        <div class="section-header">
+          <h2>Endorsed by Legal Leaders</h2>
+          <p>Read opinions of legal counsels using LexAI for operational agility.</p>
+        </div>
+        <div class="testimonials-grid">
+          <div class="glass-card testimonial-card">
+            <p>"LexAI reduced our contract onboarding cycle by 70%. The risk assessment breakdown alerts us to punitive termination clauses instantly."</p>
+            <div class="testimonial-user">
+              <div class="user-avatar" style="width:36px; height:36px;">AA</div>
+              <div class="testimonial-info">
+                <h4>Amitabh Arya</h4>
+                <span>GC, Zenith Fintech India</span>
+              </div>
+            </div>
+          </div>
+          <div class="glass-card testimonial-card">
+            <p>"The translation module allows our regional units to review commercial parameters in Kannada and Telugu without external legal translation fees."</p>
+            <div class="testimonial-user">
+              <div class="user-avatar" style="width:36px; height:36px;">RM</div>
+              <div class="testimonial-info">
+                <h4>Radhika Menon</h4>
+                <span>Partner, Menon & Associates</span>
+              </div>
+            </div>
+          </div>
+          <div class="glass-card testimonial-card">
+            <p>"Using the evidence image analyzer, we verified digital signatures on scanned deeds. A must-have tool for cyber forensic litigation."</p>
+            <div class="testimonial-user">
+              <div class="user-avatar" style="width:36px; height:36px;">KS</div>
+              <div class="testimonial-info">
+                <h4>Karan Sharma</h4>
+                <span>Criminal Defense Counsel</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Landing Footer -->
+      <footer class="footer">
+        <div class="footer-logo">Lex<span class="text-gradient">AI</span></div>
+        <div class="footer-links">
+          <a href="#auth/login" class="footer-link">Privacy Policy</a>
+          <a href="#auth/login" class="footer-link">Terms of Service</a>
+          <a href="#auth/login" class="footer-link">Enterprise SLAs</a>
+          <a href="#auth/login" class="footer-link">Security Disclosures</a>
+        </div>
+        <div class="footer-copyright">
+          &copy; 2026 LexAI Platform. Managed by DeepMind Legal Intelligence systems. All rights reserved.
+        </div>
+      </footer>
+    </div>
+
+    <!-- AUTHENTICATION VIEW -->
+    <div id="view-auth" class="auth-container" style="display: none;">
+      <div class="glass-card auth-card">
+        
+        <!-- Login Section -->
+        <div id="auth-section-login">
+          <div class="auth-header">
+            <div class="auth-logo">
+              <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 22 3-3 3 3"/><path d="m14 22 3-3 3 3"/><path d="M5 4h14a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/><path d="M6 7v9a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7"/></svg>
+              <span>Lex<span class="text-gradient">AI</span></span>
+            </div>
+            <h2>Welcome Back</h2>
+            <p>Enter credentials to access document intelligence</p>
+          </div>
+          <form id="form-login">
+            <div class="form-group">
+              <label for="login-email">Work Email</label>
+              <input type="email" id="login-email" class="form-input" placeholder="name@company.com" required value="harish.kumar@lexcorpadvisors.in">
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" class="form-input" placeholder="••••••••" required value="mypassword123">
+            </div>
+            <div class="form-options">
+              <label class="form-checkbox">
+                <input type="checkbox" checked>
+                <span>Remember me</span>
+              </label>
+              <span id="auth-toggle-forgot" class="form-link">Forgot Password?</span>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+          </form>
+          <p style="text-align:center; font-size:0.85rem; margin-top:20px; color:var(--text-muted);">
+            Don't have an account? <span id="auth-toggle-signup" class="form-link">Create Account</span>
+          </p>
+        </div>
+
+        <!-- Register Section -->
+        <div id="auth-section-register" style="display: none;">
+          <div class="auth-header">
+            <div class="auth-logo">
+              <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 22 3-3 3 3"/><path d="m14 22 3-3 3 3"/><path d="M5 4h14a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/><path d="M6 7v9a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7"/></svg>
+              <span>Lex<span class="text-gradient">AI</span></span>
+            </div>
+            <h2>Create Account</h2>
+            <p>Start managing your contracts in minutes</p>
+          </div>
+          <form id="form-register">
+            <div class="form-group">
+              <label for="reg-name">Full Name</label>
+              <input type="text" id="reg-name" class="form-input" placeholder="Harish Kumar" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-email">Work Email</label>
+              <input type="email" id="reg-email" class="form-input" placeholder="name@company.com" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-password">Password</label>
+              <input type="password" id="reg-password" class="form-input" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Create Account</button>
+          </form>
+          <p style="text-align:center; font-size:0.85rem; margin-top:20px; color:var(--text-muted);">
+            Already have an account? <span id="auth-toggle-login" class="form-link">Sign In</span>
+          </p>
+        </div>
+
+        <!-- Forgot Password Section -->
+        <div id="auth-section-forgot" style="display: none;">
+          <div class="auth-header">
+            <h2>Reset Password</h2>
+            <p>Confirm your registered email to receive an OTP</p>
+          </div>
+          <form id="form-forgot">
+            <div class="form-group">
+              <label for="forgot-email">Email Address</label>
+              <input type="email" id="forgot-email" class="form-input" placeholder="name@company.com" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Send Verification Code</button>
+          </form>
+        </div>
+
+        <!-- OTP Verification Section -->
+        <div id="auth-section-otp" style="display: none;">
+          <div class="auth-header">
+            <h2>Verify Code</h2>
+            <p>We sent a 4-digit code to your email address</p>
+          </div>
+          <form id="form-otp">
+            <div class="otp-container">
+              <input type="text" maxlength="1" class="otp-input" required>
+              <input type="text" maxlength="1" class="otp-input" required>
+              <input type="text" maxlength="1" class="otp-input" required>
+              <input type="text" maxlength="1" class="otp-input" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Verify OTP</button>
+          </form>
+        </div>
+
+        <!-- Reset Password Page -->
+        <div id="auth-section-reset" style="display: none;">
+          <div class="auth-header">
+            <h2>New Password</h2>
+            <p>Configure a secure new password for your login</p>
+          </div>
+          <form id="form-reset">
+            <div class="form-group">
+              <label for="new-pass">New Password</label>
+              <input type="password" id="new-pass" class="form-input" placeholder="••••••••" required>
+            </div>
+            <div class="form-group">
+              <label for="new-pass-confirm">Confirm Password</label>
+              <input type="password" id="new-pass-confirm" class="form-input" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Save Password</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- APPLICATION RUNTIME VIEWPORT (Dashboard Shell) -->
+  <!-- ========================================================================= -->
+  <div id="app-shell" class="app-container" style="display: none;">
+    
+    <!-- Side navigation panel -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 22 3-3 3 3"/><path d="m14 22 3-3 3 3"/><path d="M5 4h14a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/><path d="M6 7v9a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7"/></svg>
+        <span class="sidebar-logo-text">LexAI</span>
+      </div>
+      <div class="sidebar-menu">
+        <span class="menu-header">WORKSPACE</span>
+        <a href="#dashboard" class="menu-item" data-route="#dashboard">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#upload" class="menu-item" data-route="#upload">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+          <span>Upload Document</span>
+        </a>
+        <a href="#results" class="menu-item" data-route="#results">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg>
+          <span>Results Page</span>
+        </a>
+        
+        <span class="menu-header">AI ENGINE CONTROLS</span>
+        <a href="#translation" class="menu-item" data-route="#translation">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6 6-6"/><path d="m4 14 6-6 8 8"/></svg>
+          <span>Vernacular Translate</span>
+        </a>
+        <a href="#chatbot" class="menu-item" data-route="#chatbot">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+          <span>AI Legal Chatbot</span>
+        </a>
+        <a href="#verification" class="menu-item" data-route="#verification">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" x2="12" y1="22.08" y2="12"/></svg>
+          <span>Evidence Verification</span>
+        </a>
+        
+        <span class="menu-header">OUTPORTS & PREFS</span>
+        <a href="#reports" class="menu-item" data-route="#reports">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M9 14h6"/><path d="M9 18h6"/><path d="M9 10h2"/></svg>
+          <span>Report Generator</span>
+        </a>
+        <a href="#security" class="menu-item" data-route="#security">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Security Center</span>
+        </a>
+        <a href="#profile" class="menu-item" data-route="#profile">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>User Profile</span>
+        </a>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-avatar profile-sync-avatar">HK</div>
+        <div style="font-size:0.8rem;">
+          <div style="font-weight:700;" class="profile-sync-name">Harish Kumar</div>
+          <div style="opacity:0.6;" class="profile-sync-role">Legal Counsel</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Content Workspace wrapper -->
+    <main class="main-wrapper" id="main-wrapper">
+      
+      <!-- Top header toolbar -->
+      <header class="topbar" id="topbar">
+        <h2 class="topbar-title">Workspace Dashboard</h2>
+        <div class="topbar-actions">
+          <button class="topbar-btn" id="theme-toggle" title="Toggle Light/Dark Theme">
+            <i><!-- Icon replaced dynamically --></i>
+          </button>
+          <button class="topbar-btn" title="View Security Notifications" onclick="alert('Notification: suspicious login attempt blocked on Jul 28 from Frankfurt.')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span class="dot"></span>
+          </button>
+          <a href="#landing" class="btn btn-outline" style="padding: 8px 16px;">Logout</a>
+        </div>
+      </header>
+
+      <!-- View Containers -->
+      <div class="content-body">
+
+        <!-- =================================================================== -->
+        <!-- DASHBOARD WORKSPACE VIEW -->
+        <!-- =================================================================== -->
+        <section id="view-dashboard" class="page-view active-view">
+          <div class="dashboard-grid">
+            
+            <!-- Welcome Widget banner -->
+            <div class="glass-card welcome-card">
+              <div class="welcome-text">
+                <h1>Welcome Back, <span class="profile-sync-name">Harish</span>!</h1>
+                <p>LexAI has analyzed 3 documents in the last 24 hours. Two potential lock-in acceleration clauses require your attention.</p>
+              </div>
+              <a href="#upload" class="btn btn-outline" style="background:rgba(255,255,255,0.15); border-color:transparent; color:white;">Analyze New file</a>
+            </div>
+
+            <!-- Risk trend Line Chart -->
+            <div class="glass-card chart-card">
+              <div class="card-title-header">
+                <h3>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+                  <span>Risk Trends & Analytics</span>
+                </h3>
+              </div>
+              <div style="height: 240px; position:relative;">
+                <canvas id="riskTrendChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Dashboard breakdown chart -->
+            <div class="glass-card recent-uploads-card">
+              <div class="card-title-header">
+                <h3>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M12 10V6"/><path d="M12 10H16"/></svg>
+                  <span>Document Types</span>
+                </h3>
+              </div>
+              <div style="height: 240px; position:relative;">
+                <canvas id="docTypeChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Recent uploaded list -->
+            <div class="glass-card status-tracker-card">
+              <div class="card-title-header">
+                <h3>Recent Analyses</h3>
+              </div>
+              <div class="recent-uploads-list" id="recent-uploads-container">
+                <!-- Rendered dynamically from demo-data -->
+              </div>
+            </div>
+
+            <!-- Quick Action blocks -->
+            <div class="glass-card quick-actions-card">
+              <div class="card-title-header">
+                <h3>Quick Actions</h3>
+              </div>
+              <div class="quick-actions-grid">
+                <button class="quick-action-btn" onclick="window.location.hash='#upload'">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                  <span>Upload Deed</span>
+                </button>
+                <button class="quick-action-btn" onclick="window.location.hash='#chatbot'">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+                  <span>Consult Chat</span>
+                </button>
+                <button class="quick-action-btn" onclick="window.location.hash='#verification'">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                  <span>Verify Stamp</span>
+                </button>
+                <button class="quick-action-btn" onclick="window.location.hash='#reports'">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/></svg>
+                  <span>Build Report</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Real-time extraction tracking -->
+            <div class="glass-card insights-card">
+              <div class="card-title-header">
+                <h3>AI Insights Panel</h3>
+              </div>
+              <div class="insights-list">
+                <div class="insight-item">
+                  <p><strong>Karnataka Stamp Duty Rule (Section 34)</strong>: A lease deed exceeding 11 months must be fully registered. LexAI detected a 36-month lease draft that lacks formal registration metadata.</p>
+                </div>
+                <div class="insight-item">
+                  <p><strong>Exclusion clauses</strong>: The SLA document uploaded on Aug 2 limits direct damages to cloud credits. This places high operational liabilities on critical infrastructure.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- DOCUMENT UPLOAD PAGE -->
+        <!-- =================================================================== -->
+        <section id="view-upload" class="page-view">
+          <div class="upload-container">
+            <div class="section-header">
+              <h2>Upload Document for Analysis</h2>
+              <p>Drag and drop legal draft files. Our systems process OCR and run regulatory risk mapping.</p>
+            </div>
+            
+            <div class="glass-card">
+              <div class="drop-zone" id="upload-dropzone">
+                <div class="upload-icon-circle">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                </div>
+                <h3>Drag & Drop files here</h3>
+                <p>or click to browse from system explorer</p>
+                <input type="file" id="upload-file-input" style="display:none;" accept=".pdf,.docx,.txt,.jpg,.png,.jpeg">
+                
+                <div class="file-types-support">
+                  <span class="file-badge">PDF</span>
+                  <span class="file-badge">DOCX</span>
+                  <span class="file-badge">TXT</span>
+                  <span class="file-badge">PNG/JPG</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Upload progress card -->
+            <div class="glass-card upload-progress-card" id="upload-progress-card">
+              <div class="progress-meta">
+                <span id="progress-file-name">document.pdf</span>
+                <span id="progress-percent" style="font-weight:700;">0%</span>
+              </div>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progress-bar-fill"></div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- AI TIMELINE LOADING PAGE -->
+        <!-- =================================================================== -->
+        <section id="view-processing" class="page-view">
+          <div class="processing-container">
+            <div class="processing-title">
+              <h2 class="text-gradient">Executing Intelligence Pipeline</h2>
+              <p>Cognitive algorithms mapping clauses to statutory controls.</p>
+            </div>
+            <div class="glass-card">
+              <div class="processing-timeline">
+                
+                <div class="timeline-step">
+                  <div class="timeline-step-indicator">1</div>
+                  <div class="timeline-content-details">
+                    <h4>OCR Text Extraction</h4>
+                    <span class="timeline-loader-spinner"></span>
+                    <span class="timeline-check">✓</span>
+                  </div>
+                </div>
+
+                <div class="timeline-step">
+                  <div class="timeline-step-indicator">2</div>
+                  <div class="timeline-content-details">
+                    <h4>Language & Jurisdiction Detection</h4>
+                    <span class="timeline-loader-spinner"></span>
+                    <span class="timeline-check">✓</span>
+                  </div>
+                </div>
+
+                <div class="timeline-step">
+                  <div class="timeline-step-indicator">3</div>
+                  <div class="timeline-content-details">
+                    <h4>AI Executive Summarization</h4>
+                    <span class="timeline-loader-spinner"></span>
+                    <span class="timeline-check">✓</span>
+                  </div>
+                </div>
+
+                <div class="timeline-step">
+                  <div class="timeline-step-indicator">4</div>
+                  <div class="timeline-content-details">
+                    <h4>Clause Identification & Flagging</h4>
+                    <span class="timeline-loader-spinner"></span>
+                    <span class="timeline-check">✓</span>
+                  </div>
+                </div>
+
+                <div class="timeline-step">
+                  <div class="timeline-step-indicator">5</div>
+                  <div class="timeline-content-details">
+                    <h4>Rights & Obligations Extraction</h4>
+                    <span class="timeline-loader-spinner"></span>
+                    <span class="timeline-check">✓</span>
+                  </div>
+                </div>
+
+                <div class="timeline-step">
+                  <div class="timeline-step-indicator">6</div>
+                  <div class="timeline-content-details">
+                    <h4>Applicable Law Identification</h4>
+                    <span class="timeline-loader-spinner"></span>
+                    <span class="timeline-check">✓</span>
+                  </div>
+                </div>
+
+                <div class="timeline-step">
+                  <div class="timeline-step-indicator">7</div>
+                  <div class="timeline-content-details">
+                    <h4>Compliance Risk Analysis</h4>
+                    <span class="timeline-loader-spinner"></span>
+                    <span class="timeline-check">✓</span>
+                  </div>
+                </div>
+
+                <div class="timeline-step">
+                  <div class="timeline-step-indicator">8</div>
+                  <div class="timeline-content-details">
+                    <h4>Vernacular Vocabulary Mapping</h4>
+                    <span class="timeline-loader-spinner"></span>
+                    <span class="timeline-check">✓</span>
+                  </div>
+                </div>
+
+                <div class="timeline-step">
+                  <div class="timeline-step-indicator">9</div>
+                  <div class="timeline-content-details">
+                    <h4>Report Dossier Generation</h4>
+                    <span class="timeline-loader-spinner"></span>
+                    <span class="timeline-check">✓</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- SUMMARY & ANALYSIS RESULTS VIEW -->
+        <!-- =================================================================== -->
+        <section id="view-results" class="page-view">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+            <div>
+              <h2 id="results-doc-name">Commercial_Lease_Agreement_Indiranagar.pdf</h2>
+              <p style="color:var(--text-muted); font-size:0.9rem;">Intelligence metrics mapped against Indian statutory laws.</p>
+            </div>
+            <div style="display:flex; gap:12px;">
+              <button class="btn btn-secondary" onclick="window.location.hash='#chatbot'">Consult Legal Chat</button>
+              <button class="btn btn-primary" onclick="window.location.hash='#reports'">Export PDF Report</button>
+            </div>
+          </div>
+
+          <div class="results-layout">
+            <!-- Left Side Tabs Content -->
+            <div class="results-pane-left">
+              <div class="glass-card">
+                <div class="results-tabs">
+                  <button class="results-tab-btn active" data-tab="summary">Executive Summary</button>
+                  <button class="results-tab-btn" data-tab="clauses">Key Clauses</button>
+                  <button class="results-tab-btn" data-tab="rights">Rights & Obligations</button>
+                  <button class="results-tab-btn" data-tab="laws">Applicable Laws</button>
+                </div>
+
+                <!-- Tab Panel 1: Summary -->
+                <div id="results-tab-summary-content" class="tab-content-panel active">
+                  <!-- Rendered dynamically -->
+                </div>
+
+                <!-- Tab Panel 2: Clauses -->
+                <div id="results-tab-clauses-content" class="tab-content-panel">
+                  <!-- Rendered dynamically -->
+                </div>
+
+                <!-- Tab Panel 3: Rights -->
+                <div id="results-tab-rights-content" class="tab-content-panel">
+                  <!-- Rendered dynamically -->
+                </div>
+
+                <!-- Tab Panel 4: Laws -->
+                <div id="results-tab-laws-content" class="tab-content-panel">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side Gauges & Actions -->
+            <div class="results-pane-right">
+              <!-- Risk Gauge Widget -->
+              <div class="glass-card gauge-visual-card">
+                <h4 style="margin-bottom:16px;">Contract Risk Assessment</h4>
+                <div class="gauge-ring-outer">
+                  <svg class="gauge-ring-svg">
+                    <circle class="gauge-ring-track" cx="70" cy="70" r="52"></circle>
+                    <circle class="gauge-ring-fill" id="results-risk-gauge-fill" cx="70" cy="70" r="52"></circle>
+                  </svg>
+                  <div class="gauge-center-label" id="results-risk-gauge-text">35%</div>
+                </div>
+                <span class="badge badge-medium" id="results-risk-level-badge">Medium Risk</span>
+              </div>
+
+              <!-- General Analytics Indicators -->
+              <div class="glass-card" style="padding: 20px;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-size:0.9rem;">
+                  <span>Extraction Confidence:</span>
+                  <strong id="results-confidence-score">97%</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:0.9rem;">
+                  <span>Indian Jurisdiction Matched:</span>
+                  <strong style="color:var(--primary);">Yes (100%)</strong>
+                </div>
+              </div>
+
+              <!-- Dynamic suggested actions checklist -->
+              <div class="glass-card">
+                <h4 style="margin-bottom:12px;">Suggested Mitigation Steps</h4>
+                <div id="results-recommendations-list" style="font-size:0.85rem; line-height:1.5;">
+                  <!-- Dynamic content list -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- VERNACULAR TRANSLATION VIEW -->
+        <!-- =================================================================== -->
+        <section id="view-translation" class="page-view">
+          <div class="section-header">
+            <h2>Vernacular Translation Engine</h2>
+            <p>Convert contract summaries and obligations instantly into all major regional Indian languages.</p>
+          </div>
+
+          <div class="glass-card" style="margin-bottom: 24px;">
+            <div class="translation-header-bar">
+              <span style="font-weight:600;">Active Document Context: Commercial Lease Agreement</span>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span>Translate to:</span>
+                <select id="trans-lang-select" class="translation-lang-select">
+                  <option value="en">English (Default)</option>
+                  <option value="hi">Hindi (हिन्दी)</option>
+                  <option value="ta">Tamil (தமிழ்)</option>
+                  <option value="te">Telugu (తెలుగు)</option>
+                  <option value="kn">Kannada (ಕನ್ನಡ)</option>
+                  <option value="ml">Malayalam (മലയാളം)</option>
+                  <option value="mr">Marathi (मराठी)</option>
+                  <option value="gu">Gujarati (ગુજરાતી)</option>
+                  <option value="bn">Bengali (বাংলা)</option>
+                  <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+                  <option value="or">Odia (ଓଡ଼ିଆ)</option>
+                  <option value="as">Assamese (অসমীয়া)</option>
+                  <option value="ur">Urdu (اردو)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="translation-container">
+              <div>
+                <h4 style="margin-bottom:10px; color:var(--text-muted);">Source Text (English)</h4>
+                <div class="translation-pane" id="trans-source-card">
+                  <!-- Synced dynamically -->
+                </div>
+              </div>
+              <div>
+                <h4 style="margin-bottom:10px; color:var(--primary);">Translated Output</h4>
+                <div class="translation-pane" id="trans-target-card" style="font-weight: 500;">
+                  This Commercial Lease Agreement is executed between Bangalore Retail Ventures Pvt. Ltd. (Lessor) and TechPulse Solutions India Pvt. Ltd. (Lessee) for a commercial space of 4,500 sq. ft. in Indiranagar, Bangalore. The lease is for a lock-in period of 36 months, with a security deposit of 6 months' rent and an annual rent escalation of 8%.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- AI LEGAL CHATBOT VIEW -->
+        <!-- =================================================================== -->
+        <section id="view-chatbot" class="page-view">
+          <div class="chatbot-split-layout">
+            
+            <!-- Left Side: Source Document Viewer -->
+            <div class="chatbot-doc-context">
+              <h4 style="margin-bottom:12px;">Active Document Reference Pane</h4>
+              <div class="doc-viewer-scrollable">
+                <div class="doc-section-block">
+                  <h4>COMMERCIAL LEASE AGREEMENT</h4>
+                  <p>This Commercial Lease Agreement (the "Lease") is entered into this 6th day of August, 2026, by and between Bangalore Retail Ventures Pvt. Ltd. (the "Lessor") and TechPulse Solutions India Pvt. Ltd. (the "Lessee").</p>
+                </div>
+                <div class="doc-section-block">
+                  <h4>Clause 4.2: Rent and Escalation</h4>
+                  <p>The Monthly Rent shall escalate at a compounded rate of 8% per annum at the end of each twelve (12) month period from the Lease Commencement Date. Delay in payment of rent beyond the 5th of each month shall attract a penal interest of 18% per annum calculated on a daily basis.</p>
+                </div>
+                <div class="doc-section-block">
+                  <h4>Clause 6.3: Subletting Restrictions</h4>
+                  <p>The Lessee shall not assign, sublet, or transfer the Demised Premises or any part thereof to any third party without the prior written consent of the Lessor, which consent may be withheld by the Lessor at its sole and absolute discretion.</p>
+                </div>
+                <div class="doc-section-block">
+                  <h4>Clause 9.1: Limitation of Liability and Indemnification</h4>
+                  <p>Notwithstanding anything to the contrary, the Lessee shall indemnify, defend, and hold harmless the Lessor from all claims, damages, liabilities, and expenses arising out of Lessee's operations. The Lessee's total aggregate liability under this agreement, excluding rent and utility payments, shall not exceed twelve (12) months of rent, regardless of the nature of the claim.</p>
+                </div>
+                <div class="doc-section-block">
+                  <h4>Clause 12.2: Lock-in Period and Termination</h4>
+                  <p>Both Parties agree to a mandatory lock-in period of thirty-six (36) months during which neither Party can terminate this lease. Termination by the Lessee during this lock-in period shall result in forfeiture of the entire Security Deposit and acceleration of all remaining rent payments for the unexpired lock-in period.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: Active Chatbot Messaging -->
+            <div class="chatbot-interactive-window">
+              <div class="chatbot-chat-header">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+                <div class="chat-agent-info">
+                  <h4>LexAI Assistant</h4>
+                  <span>● Online System Active</span>
+                </div>
+              </div>
+
+              <!-- Message History Panel -->
+              <div class="chatbot-messages-area" id="chat-history-container">
+                <!-- User/AI Bubbles mapped from code -->
+              </div>
+
+              <!-- Quick query helper pills -->
+              <div class="chat-suggested-chips">
+                <span class="suggest-chip">Explain termination penalty</span>
+                <span class="suggest-chip">What is the liability cap?</span>
+                <span class="suggest-chip">What governing law applies?</span>
+                <span class="suggest-chip">List tenant rights</span>
+              </div>
+
+              <!-- Input text bar controls -->
+              <div class="chat-input-controls">
+                <input type="text" id="chat-input" class="chat-input-field" placeholder="Ask about termination penalty, risks, liability, laws...">
+                <button id="chat-send" class="chat-send-btn">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- EVIDENCE DEEPFAKE VERIFICATION -->
+        <!-- =================================================================== -->
+        <section id="view-verification" class="page-view">
+          <div class="section-header">
+            <h2>AI Image and Document Evidence Verification</h2>
+            <p>Scan government stamp papers, legal signatures, and court exhibits to identify deepfakes, AI generations, and edits.</p>
+          </div>
+
+          <div class="verification-layout">
+            <!-- Scan Action and Heatmap visualizer -->
+            <div class="glass-card verification-scan-card">
+              <h4 style="margin-bottom:16px; align-self:flex-start;">Digital Analysis Scanner</h4>
+              
+              <div class="image-scan-viewer" id="image-scan-viewer">
+                <div style="text-align:center; padding: 20px;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary); margin-bottom:12px;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                  <p style="font-size:0.9rem; color:var(--text-muted);">Upload evidence file to activate scanning laser overlay</p>
+                </div>
+              </div>
+
+              <div style="margin-top:20px; width:100%;">
+                <input type="file" id="verify-image-input" style="display:none;" accept="image/*">
+                <button class="btn btn-primary" id="verify-image-dropzone" style="width:100%;">Upload Evidence Image</button>
+              </div>
+            </div>
+
+            <!-- Report output pane -->
+            <div class="glass-card" id="verify-results-container" style="display:none;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <h4>Verification Report Dossier</h4>
+                <span class="badge badge-high" id="verify-score-badge">FRAUD DETECTED</span>
+              </div>
+
+              <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px;">
+                <div class="glass-card" style="padding:16px; text-align:center;">
+                  <span style="font-size:0.75rem; color:var(--text-muted); display:block; margin-bottom:4px;">Authenticity</span>
+                  <strong style="font-size:1.5rem;" id="verify-stat-authenticity">14%</strong>
+                </div>
+                <div class="glass-card" style="padding:16px; text-align:center;">
+                  <span style="font-size:0.75rem; color:var(--text-muted); display:block; margin-bottom:4px;">AI Generated</span>
+                  <strong style="font-size:1.5rem;" id="verify-stat-ai">88%</strong>
+                </div>
+                <div class="glass-card" style="padding:16px; text-align:center;">
+                  <span style="font-size:0.75rem; color:var(--text-muted); display:block; margin-bottom:4px;">Manipulation</span>
+                  <strong style="font-size:1.5rem;" id="verify-stat-manipulation">94%</strong>
+                </div>
+              </div>
+
+              <div style="font-size:0.9rem; line-height:1.6;">
+                <div style="margin-bottom:12px;"><strong>Visual Anomalies Commentary:</strong></div>
+                <p id="verify-description" style="color:var(--text-muted);">Critical alterations detected. The stamp paper serial number exhibits digitally spliced anti-aliasing edges.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- REPORT GENERATION ENGINE -->
+        <!-- =================================================================== -->
+        <section id="view-reports" class="page-view">
+          <div class="section-header">
+            <h2>Compliance Report Builder</h2>
+            <p>Select components to compile. Download a legal dossier certified by LexAI systems.</p>
+          </div>
+
+          <div class="reports-checklist-grid">
+            <!-- Selection Checkbox items -->
+            <div class="glass-card" style="height:fit-content;">
+              <h4 style="margin-bottom:16px;">Configure Report Sections</h4>
+              
+              <div class="reports-section-toggle">
+                <label class="checkbox-custom-label">
+                  <input type="checkbox" id="rep-inc-summary" checked>
+                  <span>1. Executive Summary</span>
+                </label>
+              </div>
+
+              <div class="reports-section-toggle">
+                <label class="checkbox-custom-label">
+                  <input type="checkbox" id="rep-inc-clauses" checked>
+                  <span>2. Critical Clauses Identified</span>
+                </label>
+              </div>
+
+              <div class="reports-section-toggle">
+                <label class="checkbox-custom-label">
+                  <input type="checkbox" id="rep-inc-rights" checked>
+                  <span>3. Rights & Responsibilities</span>
+                </label>
+              </div>
+
+              <div class="reports-section-toggle">
+                <label class="checkbox-custom-label">
+                  <input type="checkbox" id="rep-inc-laws" checked>
+                  <span>4. Applicable Indian Statutes</span>
+                </label>
+              </div>
+
+              <div class="reports-section-toggle">
+                <label class="checkbox-custom-label">
+                  <input type="checkbox" id="rep-inc-risks" checked>
+                  <span>5. Suggested Mitigation Steps</span>
+                </label>
+              </div>
+
+              <button class="btn btn-primary" id="report-btn-download" style="width:100%; margin-top:20px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                <span>Compile & Download PDF</span>
+              </button>
+            </div>
+
+            <!-- Preview pane matching pdf print parameters -->
+            <div>
+              <h4 style="margin-bottom:12px;">Live Report Preview</h4>
+              <div class="report-preview-pane" id="report-preview">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- SECURITY MANAGEMENT CENTER -->
+        <!-- =================================================================== -->
+        <section id="view-security" class="page-view">
+          <div style="margin-bottom:24px;">
+            <h2>Enterprise Security Hub</h2>
+            <p style="color:var(--text-muted); font-size:0.9rem;">Review and manage platform encryption settings, keys, and devices.</p>
+          </div>
+
+          <!-- MFA security bar -->
+          <div class="security-status-indicator-bar" id="sec-mfa-status-bar">
+            <div style="display:flex; align-items:center; gap:16px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <div>
+                <h4 style="font-weight:700;">Multi-factor Authentication (MFA) Active</h4>
+                <p id="sec-mfa-status-desc" style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;">Multi-factor authentication (MFA) is actively guarding your login sessions.</p>
+              </div>
+            </div>
+            <label class="switch-control">
+              <input type="checkbox" id="sec-mfa-toggle" checked>
+              <span class="slider-toggle"></span>
+            </label>
+          </div>
+
+          <div class="results-layout" style="grid-template-columns: 1.5fr 1fr;">
+            <!-- Device login history -->
+            <div>
+              <div class="glass-card">
+                <div class="card-title-header">
+                  <h3>Session & Login History</h3>
+                </div>
+                <div class="recent-uploads-list" id="sec-active-devices">
+                  <!-- Session logs from app.js -->
+                </div>
+              </div>
+            </div>
+
+            <!-- API key control widget -->
+            <div>
+              <div class="glass-card">
+                <h4 style="margin-bottom:12px;">API Integration Key</h4>
+                <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.4; margin-bottom:16px;">Create live developer credentials for legal document API feeds.</p>
+                
+                <div class="form-group" style="margin-bottom:16px;">
+                  <input type="text" id="sec-api-key" class="form-input" style="font-family:monospace; font-size:0.85rem;" readonly>
+                </div>
+
+                <button class="btn btn-outline" id="sec-btn-genkey" style="width:100%; font-size:0.85rem;">Generate New Token</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- USER PROFILE PAGE VIEW -->
+        <!-- =================================================================== -->
+        <section id="view-profile" class="page-view">
+          <div style="margin-bottom:24px;">
+            <h2>User Profile & Settings</h2>
+            <p style="color:var(--text-muted); font-size:0.9rem;">Manage personal settings, notification bounds, and enterprise SaaS plans.</p>
+          </div>
+
+          <div class="profile-grid-forms">
+            <!-- Left Pane user status -->
+            <div class="glass-card" style="text-align:center; height:fit-content;">
+              <div class="profile-avatar-changer">
+                <div class="profile-big-avatar profile-sync-avatar">HK</div>
+                <div>
+                  <h3 class="profile-sync-name" style="margin-bottom:4px;">Harish Kumar</h3>
+                  <span style="font-size:0.8rem; color:var(--text-muted);" class="profile-sync-role">Senior Legal Counsel</span>
+                </div>
+              </div>
+              
+              <div style="border-top:1px solid var(--border); margin-top:20px; padding-top:20px; text-align:left;">
+                <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:4px;">Current Subscription</div>
+                <div style="font-weight:700; font-family:var(--font-title); font-size:1.1rem; color:var(--secondary);">Enterprise Premium Plan</div>
+                <p style="font-size:0.75rem; color:var(--text-muted); margin-top:4px; line-height:1.3;">Renews automatically on Dec 31, 2026. Limitless documents OCR & deepfake scans.</p>
+              </div>
+            </div>
+
+            <!-- Right Pane: Preference inputs -->
+            <div class="glass-card">
+              <form id="profile-settings-form">
+                <h4 style="margin-bottom:20px; border-bottom:1px solid var(--border); padding-bottom:8px;">Identity Configurations</h4>
+                
+                <div class="dashboard-grid" style="grid-template-columns: 1fr 1fr; gap:16px;">
+                  <div class="form-group">
+                    <label for="prof-name-input">Display Name</label>
+                    <input type="text" id="prof-name-input" class="form-input" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="prof-email-input">Work Email</label>
+                    <input type="email" id="prof-email-input" class="form-input" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="prof-role-input">Designation</label>
+                    <input type="text" id="prof-role-input" class="form-input" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="prof-lang">System Interface Language</label>
+                    <select id="prof-lang" class="form-input">
+                      <option>English (IN)</option>
+                      <option>English (US)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <h4 style="margin-top:30px; margin-bottom:20px; border-bottom:1px solid var(--border); padding-bottom:8px;">System Notifications</h4>
+                <div style="display:flex; flex-direction:column; gap:16px;">
+                  <div style="display:flex; justify-content:between; align-items:center; width:100%;">
+                    <div style="flex:1;">
+                      <strong style="font-size:0.9rem;">Email Alerts for Critical Risks</strong>
+                      <p style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Get summary warnings immediately if risk index scores trigger above 60%.</p>
+                    </div>
+                    <label class="switch-control">
+                      <input type="checkbox" checked>
+                      <span class="slider-toggle"></span>
+                    </label>
+                  </div>
+
+                  <div style="display:flex; justify-content:between; align-items:center; width:100%;">
+                    <div style="flex:1;">
+                      <strong style="font-size:0.9rem;">Sign-in Alerts & Token Creation</strong>
+                      <p style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Receive push or email alerts on new logins from foreign nodes.</p>
+                    </div>
+                    <label class="switch-control">
+                      <input type="checkbox">
+                      <span class="slider-toggle"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div style="margin-top:30px; text-align:right;">
+                  <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+</body>
+</html>
